@@ -44,7 +44,7 @@ class DataProcessor:
     
     def split_features_target(self, df, target_column='diagnosis'):
         """
-        Splits the dataset into features (X) and target (y)
+        Splits the dataset into features -perdictors- (X) and target (y)
         """
         X = df.drop(columns=[target_column])
         y = df[target_column]
