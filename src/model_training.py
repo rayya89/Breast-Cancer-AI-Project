@@ -1,5 +1,6 @@
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import GridSearchCV
 import joblib
 
 
@@ -53,3 +54,26 @@ class ModelTrainer:
         joblib.dump(model, file_path)
 
         print(f"Model saved successfully at: {file_path}")
+
+    def tune_random_forest(self, X_train, y_train):
+        """
+        Performs hyperparameter tuning for Random Forest
+        using GridSearchCV.
+        """
+        # Define parameter combinations to test
+        param_grid = {"n_estimators": [50, 100, 200],"max_depth": [None, 5, 10] }
+        
+        # Create base Random Forest model
+        rf = RandomForestClassifier(random_state=42)
+        
+        # Create GridSearchCV
+        grid_search = GridSearchCV(estimator=rf, param_grid=param_grid, cv=5, scoring='accuracy', n_jobs=1)
+
+        # Train all parameter combinations
+        grid_search.fit(X_train, y_train)
+
+        print("Best Parameters:", grid_search.best_params_)
+        print("Best Cross-Validation Score:", grid_search.best_score_)
+
+        return grid_search.best_estimator_
+
