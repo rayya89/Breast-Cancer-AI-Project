@@ -1,4 +1,5 @@
 import pandas as pd
+import joblib
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
@@ -70,3 +71,12 @@ class DataProcessor:
         X_test_scaled = scaler.transform(X_test)
         print("Feature scaling completed.")
         return X_train_scaled, X_test_scaled, scaler
+    
+    def save_feature_metadata(self, X):
+        # Save feature names
+        joblib.dump(list(X.columns),"../models/feature_names.pkl")
+
+        # Save feature ranges for Streamlit sliders
+        feature_ranges = { feature: { "min": X[feature].min(), "max": X[feature].max(), "mean": X[feature].mean()}
+        for feature in X.columns }
+        joblib.dump(feature_ranges,"../models/feature_ranges.pkl")
