@@ -77,6 +77,6 @@ class DataProcessor:
         joblib.dump(list(X.columns),"../models/feature_names.pkl")
 
         # Save feature ranges for Streamlit sliders
-        feature_ranges = { feature: { "min": X[feature].min(), "max": X[feature].max(), "mean": X[feature].mean()}
+        feature_ranges = { feature: { "min": X[feature].min(), "max": X[feature].max(), "mean": X[feature].mean(), "median": X[feature].median()}
         for feature in X.columns }
         joblib.dump(feature_ranges,"../models/feature_ranges.pkl")
